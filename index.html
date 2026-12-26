@@ -338,5 +338,25 @@ show(location.hash.slice(1));
 
 }
 </script>
+<script>
+{
+const HOOK='https://hook.us2.make.com/cqi0ru29erm3ufusjc3mk6dhjgxn6cnt',SITE='Reyes Hauling';
+let mute=false;
+try{const q=new URLSearchParams(location.search).get('me');if(q==='1')localStorage.setItem('pt_mute','1');if(q==='0')localStorage.removeItem('pt_mute');mute=localStorage.getItem('pt_mute')==='1'}catch(e){}
+if(!/github\.io$/.test(location.hostname))mute=true;
+if(!mute){
+ const ua=navigator.userAgent,dev=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':/Android/.test(ua)?'Android phone':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows PC':'Other';
+ const app=/Instagram/.test(ua)?' (Instagram in-app browser)':/FBAN|FBAV/.test(ua)?' (Facebook app)':'';
+ const t0=Date.now(),seen=new Set([(location.hash.slice(1)||'services')]);
+ const send=d=>{const b=new URLSearchParams({site:SITE,device:dev+app,ref:document.referrer||'',...d});
+  if(!(navigator.sendBeacon&&navigator.sendBeacon(HOOK,b)))fetch(HOOK,{method:'POST',body:b,mode:'no-cors',keepalive:true}).catch(()=>{})};
+ send({event:'open',secs:'',tabs:''});
+ addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash.length>1)seen.add(a.hash.slice(1))});
+ let left=false;const bye=()=>{if(left)return;const s=Math.round((Date.now()-t0)/1000);if(s<5)return;left=true;send({event:'leave',secs:String(s),tabs:[...seen].join(', ')})};
+ addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bye()});
+ addEventListener('pagehide',bye);
+}
+}
+</script>
 </body>
 </html>
