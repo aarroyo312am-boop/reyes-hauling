@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Reyes Hauling & Removal</title>
 <meta name="claude:search" content="A one-page website for a local junk removal and hauling company. Visitors call, text a photo for a free quote, browse services and read a short FAQ. Dark black and chrome look with red accents and an illustrated pickup truck loaded with junk at sunset. A small-business landing page.">
 <meta name="description" content="Reyes Hauling & Removal — junk removal, furniture and appliance haul-away, construction debris, yard waste and cleanouts. Call or text a photo for a free quote: 773-636-2172.">
@@ -31,6 +31,7 @@ a{color:inherit}
 
 <style>
 nav{position:sticky;top:0;z-index:20;background:#0c0c0ee8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{padding-top:env(safe-area-inset-top)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 nav .logo{width:170px;height:50px;border-radius:6px;flex:none}
 nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-weight:600}
@@ -57,6 +58,8 @@ nav .sr{display:none}@media(max-width:520px){nav .sr{display:inline}}
 .chips span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--red2);margin-right:8px;transform:rotate(45deg) translateY(-2px)}
 .truck{align-self:end;width:100%;height:auto;display:block}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:32px}.chips{margin-bottom:8px}}
+@media(max-width:600px){.hero .logo{display:none}.hero .wrap{padding-top:26px}.hero p{font-size:17px;margin:12px 0 20px}.hero .btn{width:100%;font-size:18px;text-align:center}.hero .xs{display:none}.cta{gap:10px}}
+@media(min-width:861px) and (max-height:820px){.hero .wrap{padding-top:32px}.hero .logo{max-width:400px;margin-bottom:18px}.hero h1{font-size:clamp(44px,5vw,64px)}.hero p{margin:12px 0 20px}.chips{margin:20px 0 36px}}
 </style>
 <header class="hero" id="top"><div class="wrap">
   <div>
@@ -64,7 +67,7 @@ nav .sr{display:none}@media(max-width:520px){nav .sr{display:inline}}
     <h1>Point at it.<br>We haul it.</h1>
     <p>Junk, old furniture, appliances, construction debris and yard waste — loaded, hauled and gone. Text us a photo and get a free quote fast.</p>
     <div class="cta">
-      <a class="btn r" href="sms:+17736362172?&body=Hi%20Reyes!%20Here%27s%20a%20photo%20of%20what%20I%20need%20hauled%3A"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2zm3 5v2h2V9zm4 0v2h2V9zm4 0v2h2V9z"/></svg>Text a photo for a quote</a>
+      <a class="btn r" href="sms:+17736362172?&body=Hi%20Reyes!%20Here%27s%20a%20photo%20of%20what%20I%20need%20hauled%3A"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2zm3 5v2h2V9zm4 0v2h2V9zm4 0v2h2V9z"/></svg><span>Text a photo for a<span class="xs"> free</span> quote</span></a>
       <a class="btn c" href="tel:+17736362172"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call 773-636-2172</a>
     </div>
     <div class="chips"><span>Free quotes</span><span>Residential</span><span>Commercial</span><span>Cleanouts</span></div>
@@ -274,7 +277,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 110px;color:var(--mut);fo
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 footer .logo{width:200px;height:59px;border-radius:6px}
 footer a{color:#fff}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0c0c0ef2;border-top:1px solid var(--line)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:1fr 1fr;gap:8px;padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#0c0c0ef2;border-top:1px solid var(--line)}
 .bar .btn{min-height:50px;font-size:18px;padding:0 10px}
 @media(max-width:760px){.bar{display:grid}}
 @media(min-width:761px){footer{padding-bottom:36px}}
@@ -343,14 +346,17 @@ show(location.hash.slice(1));
 const HOOK='https://hook.us2.make.com/cqi0ru29erm3ufusjc3mk6dhjgxn6cnt',SITE='Reyes Hauling';
 let mute=false;
 try{const q=new URLSearchParams(location.search).get('me');if(q==='1')localStorage.setItem('pt_mute','1');if(q==='0')localStorage.removeItem('pt_mute');mute=localStorage.getItem('pt_mute')==='1'}catch(e){}
-if(!/github\.io$/.test(location.hostname))mute=true;
+if(!/github\.io$/.test(location.hostname)||navigator.webdriver)mute=true;
 if(!mute){
- const ua=navigator.userAgent,dev=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':/Android/.test(ua)?'Android phone':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows PC':'Other';
+ const ua=navigator.userAgent,os=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows PC':/Mac/.test(ua)?'Mac':/CrOS/.test(ua)?'Chromebook':/Linux/.test(ua)?'Linux':'Unknown';
+ const br=/Edg\//.test(ua)?'Edge':/CriOS|Chrome\//.test(ua)?'Chrome':/FxiOS|Firefox/.test(ua)?'Firefox':/Safari/.test(ua)?'Safari':'browser';
+ const dev=os+' · '+br+' · '+screen.width+'×'+screen.height+' screen, '+innerWidth+'×'+innerHeight+' window';
  const app=/Instagram/.test(ua)?' (Instagram in-app browser)':/FBAN|FBAV/.test(ua)?' (Facebook app)':'';
  const t0=Date.now(),seen=new Set([(location.hash.slice(1)||'services')]);
  const send=d=>{const b=new URLSearchParams({site:SITE,device:dev+app,ref:document.referrer||'',...d});
   if(!(navigator.sendBeacon&&navigator.sendBeacon(HOOK,b)))fetch(HOOK,{method:'POST',body:b,mode:'no-cors',keepalive:true}).catch(()=>{})};
- send({event:'open',secs:'',tabs:''});
+ let fresh=true;try{const k='pt_open_'+SITE,l=+sessionStorage.getItem(k)||0;fresh=Date.now()-l>1800000;sessionStorage.setItem(k,Date.now())}catch(e){}
+ if(fresh)send({event:'open',secs:'',tabs:''});
  addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash.length>1)seen.add(a.hash.slice(1))});
  let left=false;const bye=()=>{if(left)return;const s=Math.round((Date.now()-t0)/1000);if(s<5)return;left=true;send({event:'leave',secs:String(s),tabs:[...seen].join(', ')})};
  addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bye()});
